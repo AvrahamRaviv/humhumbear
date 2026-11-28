@@ -1,0 +1,66 @@
+/* Hum Hum Bear site: one stylesheet, system fonts only, nothing fetched from elsewhere. */
+* { box-sizing: border-box; }
+html { font-size: 18px; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #3b2a1a;
+  background: #fff8ec;
+  line-height: 1.5;
+}
+a { color: #b4541a; }
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 1.25rem;
+  background: #ffd76a;
+}
+.brand { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.2rem; color: #3b2a1a; text-decoration: none; }
+.brand img { width: 40px; height: 40px; border-radius: 50%; background: #fff; }
+nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+nav a { color: #3b2a1a; text-decoration: none; font-weight: 600; padding: 0.25rem 0; }
+nav a[aria-current="page"] { border-bottom: 3px solid #b4541a; }
+main { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1.25rem 2.5rem; }
+h1 { font-size: 2rem; margin: 0.5rem 0; }
+h2 { font-size: 1.2rem; margin: 1.5rem 0 0.25rem; }
+.lead { font-size: 1.15rem; }
+.hero { text-align: center; }
+.bear { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto 0.5rem; border-radius: 24px; background: #fff; }
+.button {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  border-radius: 999px;
+  background: #e0442c;
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.15rem;
+  text-decoration: none;
+}
+.button:hover, .button:focus { background: #b8321d; }
+.more { font-weight: 600; }
+.cards {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+.card a {
+  display: block;
+  height: 100%;
+  background: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  color: #3b2a1a;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(59, 42, 26, 0.15);
+}
+.card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.card span { display: block; padding: 0.75rem 1rem 1rem; font-weight: 700; }
+.empty { font-size: 1.15rem; }
+.prose { max-width: 40rem; }
+footer { text-align: center; padding: 1rem; font-size: 0.85rem; color: #6b5440; }
