@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bear puzzle | Hum Hum Bear</title>
+<link rel="icon" type="image/png" href="images/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+<a class="brand" href="index.html"><img src="images/icon.png" alt="" width="40" height="40">Hum Hum Bear</a>
+<nav>
+<a href="index.html">Home</a>
+<a href="songs.html">Songs</a>
+<a href="coloring.html">Coloring</a>
+<a href="puzzle.html" aria-current="page">Puzzle</a>
+<a href="parents.html">For parents</a>
+</nav>
+</header>
+<main>
+<section class="puzzle">
+<h1>Bear puzzle</h1>
+<p class="tools">
+<button type="button" class="button size" data-size="2" aria-pressed="true">2 &times; 2</button>
+<button type="button" class="button size" data-size="3" aria-pressed="false">3 &times; 3</button>
+<button type="button" class="button" id="shuffle">Shuffle again</button>
+</p>
+<div class="puzzle-frame">
+<div class="board board-2" data-size="2">
+<button type="button" class="tile" data-home="0" aria-pressed="false" aria-label="Piece 1"><img src="images/icon.png" alt="" style="width: 200%; left: -0%; top: -0%"></button>
+<button type="button" class="tile" data-home="1" aria-pressed="false" aria-label="Piece 2"><img src="images/icon.png" alt="" style="width: 200%; left: -100%; top: -0%"></button>
+<button type="button" class="tile" data-home="2" aria-pressed="false" aria-label="Piece 3"><img src="images/icon.png" alt="" style="width: 200%; left: -0%; top: -100%"></button>
+<button type="button" class="tile" data-home="3" aria-pressed="false" aria-label="Piece 4"><img src="images/icon.png" alt="" style="width: 200%; left: -100%; top: -100%"></button>
+</div>
+<div class="board board-3" data-size="3" hidden>
+<button type="button" class="tile" data-home="0" aria-pressed="false" aria-label="Piece 1"><img src="images/icon.png" alt="" style="width: 300%; left: -0%; top: -0%"></button>
+<button type="button" class="tile" data-home="1" aria-pressed="false" aria-label="Piece 2"><img src="images/icon.png" alt="" style="width: 300%; left: -100%; top: -0%"></button>
+<button type="button" class="tile" data-home="2" aria-pressed="false" aria-label="Piece 3"><img src="images/icon.png" alt="" style="width: 300%; left: -200%; top: -0%"></button>
+<button type="button" class="tile" data-home="3" aria-pressed="false" aria-label="Piece 4"><img src="images/icon.png" alt="" style="width: 300%; left: -0%; top: -100%"></button>
+<button type="button" class="tile" data-home="4" aria-pressed="false" aria-label="Piece 5"><img src="images/icon.png" alt="" style="width: 300%; left: -100%; top: -100%"></button>
+<button type="button" class="tile" data-home="5" aria-pressed="false" aria-label="Piece 6"><img src="images/icon.png" alt="" style="width: 300%; left: -200%; top: -100%"></button>
+<button type="button" class="tile" data-home="6" aria-pressed="false" aria-label="Piece 7"><img src="images/icon.png" alt="" style="width: 300%; left: -0%; top: -200%"></button>
+<button type="button" class="tile" data-home="7" aria-pressed="false" aria-label="Piece 8"><img src="images/icon.png" alt="" style="width: 300%; left: -100%; top: -200%"></button>
+<button type="button" class="tile" data-home="8" aria-pressed="false" aria-label="Piece 9"><img src="images/icon.png" alt="" style="width: 300%; left: -200%; top: -200%"></button>
+</div>
+<p class="well-done" id="well-done" hidden>Well done!</p>
+</div>
+<p class="sing"><a class="button" href="https://www.youtube.com/watch?v=X6tD9QEpbss">Sing along</a></p>
+</section>
+<script>
+(() => {
+  const boards = Array.from(document.querySelectorAll(".board"));
+  const sizes = Array.from(document.querySelectorAll(".size"));
+  const wellDone = document.getElementById("well-done");
+  let board = boards[0];
+  let picked = null;
+  const shuffled = (count) => {
+    const order = Array.from({ length: count }, (_, place) => place);
+    for (let i = count - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    if (order.every((home, place) => home === place)) [order[0], order[1]] = [order[1], order[0]];
+    return order;
+  };
+  const tiles = () => Array.from(board.children);
+  const solved = () => tiles().every((tile, place) => Number(tile.dataset.home) === place);
+  const unpick = () => {
+    if (picked) picked.setAttribute("aria-pressed", "false");
+    picked = null;
+  };
+  const shuffle = () => {
+    const byHome = tiles().sort((a, b) => a.dataset.home - b.dataset.home);
+    shuffled(byHome.length).forEach((home) => board.append(byHome[home]));
+    unpick();
+    board.classList.remove("solved");
+    wellDone.hidden = true;
+  };
+  const show = (size) => {
+    boards.forEach((one) => { one.hidden = one.dataset.size !== size; });
+    sizes.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.size === size)));
+    board = boards.find((one) => one.dataset.size === size);
+    shuffle();
+  };
+  const tap = (tile) => {
+    if (board.classList.contains("solved")) return;
+    if (!picked) {
+      picked = tile;
+      tile.setAttribute("aria-pressed", "true");
+      return;
+    }
+    if (picked !== tile) {
+      const list = tiles();
+      const a = list.indexOf(picked);
+      const b = list.indexOf(tile);
+      [list[a], list[b]] = [list[b], list[a]];
+      board.append(...list);
+    }
+    unpick();
+    if (solved()) {
+      board.classList.add("solved");
+      wellDone.hidden = false;
+    }
+  };
+  boards.forEach((one) => one.addEventListener("click", (event) => {
+    const tile = event.target.closest(".tile");
+    if (tile) tap(tile);
+  }));
+  sizes.forEach((button) => button.addEventListener("click", () => show(button.dataset.size)));
+  document.getElementById("shuffle").addEventListener("click", shuffle);
+  show("2");
+})();
+</script>
+
+</main>
+<footer>
+<p>Hum Hum Bear: happy little songs for ages 2 to 6.</p>
+<p><a href="privacy.html">Privacy Policy</a></p>
+</footer>
+</body>
+</html>

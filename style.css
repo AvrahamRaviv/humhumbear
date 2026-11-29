@@ -80,6 +80,31 @@ footer { text-align: center; padding: 1rem; font-size: 0.85rem; color: #6b5440; 
 button.button { min-height: 48px; border: 0; font: inherit; font-weight: 800; font-size: 1.15rem; cursor: pointer; }
 .sing { margin: 1.25rem 0 0; }
 
+/* Bear puzzle: the bear's picture cut into square tiles, each an <img> of the whole bear moved
+   and sized inside its tile; tap a tile, then another, and they swap. Solved, the gaps close. */
+.puzzle { text-align: center; }
+.puzzle h1 { font-size: 1.6rem; margin: 0 0 0.25rem; }
+.puzzle .tools { flex-wrap: nowrap; margin: 0.25rem 0 0.5rem; gap: 0.4rem; }
+.puzzle .tools .button { padding: 0.5rem 0.85rem; font-size: 1rem; }
+.size[aria-pressed="true"] { outline: 4px solid #3b2a1a; outline-offset: 2px; }
+.puzzle-frame { position: relative; width: min(100%, 44vh, 440px); margin: 0 auto; }
+.board { display: grid; gap: 4px; aspect-ratio: 1; background: #3b2a1a; border: 4px solid #3b2a1a; border-radius: 16px; overflow: hidden; touch-action: manipulation; }
+.board[hidden] { display: none; }
+.board-2 { grid-template: repeat(2, 1fr) / repeat(2, 1fr); }
+.board-3 { grid-template: repeat(3, 1fr) / repeat(3, 1fr); }
+.tile { position: relative; min-width: 48px; min-height: 48px; padding: 0; border: 0; overflow: hidden; background: #fff; cursor: pointer; }
+.tile img { position: absolute; display: block; max-width: none; height: auto; aspect-ratio: 1; pointer-events: none; }
+.tile[aria-pressed="true"] { outline: 6px solid #e0442c; outline-offset: -6px; z-index: 1; }
+.board.solved { gap: 0; border-color: #5bbf5a; }
+.well-done {
+  position: absolute; left: 0; right: 0; bottom: 8%; margin: 0 auto; width: max-content;
+  padding: 0.3rem 1.2rem; border-radius: 999px; background: #ffd23f; color: #3b2a1a;
+  font-size: 2.2rem; font-weight: 900; box-shadow: 0 3px 10px rgba(59, 42, 26, 0.3);
+  animation: pop 0.5s ease-out;
+}
+.well-done[hidden] { display: none; }
+@keyframes pop { from { transform: scale(0.3); } 70% { transform: scale(1.15); } to { transform: scale(1); } }
+
 /* Printing the Coloring page: the bear's outline alone, in black on white, filling an A4 page.
    Its box is the page's width and nearly its height (297 mm less two 10 mm margins and the title);
    the SVG keeps its proportions inside it, so the bear is as big as the page allows. */
