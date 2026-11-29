@@ -63,6 +63,12 @@ h2 { font-size: 1.2rem; margin: 1.5rem 0 0.25rem; }
 .card span { display: block; padding: 0.75rem 1rem 1rem; font-weight: 700; }
 .empty { font-size: 1.15rem; }
 .prose { max-width: 40rem; }
+/* Articles for parents: the not-advice line stands apart; a source's address may wrap on a phone. */
+.not-advice { padding: 0.5rem 0.75rem; border-left: 4px solid #b4541a; background: #fff; font-size: 0.95rem; }
+.made-with { font-size: 0.95rem; color: #6b5440; }
+.article table { border-collapse: collapse; margin: 0.5rem 0; }
+.article th, .article td { padding: 0.3rem 0.75rem; border: 1px solid #d9c3a3; text-align: left; }
+.sources li { overflow-wrap: anywhere; }
 footer { text-align: center; padding: 1rem; font-size: 0.85rem; color: #6b5440; }
 
 /* Coloring: the bear's parts start white; the page's script fills a tapped part with the picked color. */
