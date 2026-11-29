@@ -49,9 +49,9 @@ h2 { font-size: 1.2rem; margin: 1.5rem 0 0.25rem; }
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 1.25rem;
 }
-.card a {
+/* A song card, and an article's own video (one big card under its title). */
+.card a, .article-video {
   display: block;
-  height: 100%;
   background: #fff;
   border-radius: 18px;
   overflow: hidden;
@@ -59,13 +59,17 @@ h2 { font-size: 1.2rem; margin: 1.5rem 0 0.25rem; }
   text-decoration: none;
   box-shadow: 0 2px 8px rgba(59, 42, 26, 0.15);
 }
-.card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-.card span { display: block; padding: 0.75rem 1rem 1rem; font-weight: 700; }
+.card a { height: 100%; }
+.card img, .article-video img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.card span, .article-video span { display: block; padding: 0.75rem 1rem 1rem; font-weight: 700; }
 .empty { font-size: 1.15rem; }
 .prose { max-width: 40rem; }
 /* Articles for parents: the not-advice line stands apart; a source's address may wrap on a phone. */
 .not-advice { padding: 0.5rem 0.75rem; border-left: 4px solid #b4541a; background: #fff; font-size: 0.95rem; }
-.made-with { font-size: 0.95rem; color: #6b5440; }
+/* An article's own video: the card spans the article's width, its line right under it. */
+.article-video { margin: 0.5rem 0 0; }
+.article-video span { font-size: 1.2rem; }
+.video-tie { margin-top: 0.5rem; }
 .article table { border-collapse: collapse; margin: 0.5rem 0; }
 .article th, .article td { padding: 0.3rem 0.75rem; border: 1px solid #d9c3a3; text-align: left; }
 .sources li { overflow-wrap: anywhere; }
