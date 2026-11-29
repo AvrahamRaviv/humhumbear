@@ -64,3 +64,35 @@ h2 { font-size: 1.2rem; margin: 1.5rem 0 0.25rem; }
 .empty { font-size: 1.15rem; }
 .prose { max-width: 40rem; }
 footer { text-align: center; padding: 1rem; font-size: 0.85rem; color: #6b5440; }
+
+/* Coloring: the bear's parts start white; the page's script fills a tapped part with the picked color. */
+.coloring { text-align: center; }
+.coloring h1 { font-size: 1.6rem; margin: 0 0 0.25rem; }
+.coloring-bear { display: block; width: 100%; height: auto; max-height: 40vh; margin: 0 auto; touch-action: manipulation; }
+.coloring-bear .part { fill: #fff; stroke: #3b2a1a; stroke-width: 5; stroke-linejoin: round; cursor: pointer; }
+.coloring-bear .line { fill: none; stroke: #3b2a1a; stroke-width: 4; stroke-linecap: round; pointer-events: none; }
+.coloring-bear .dark { fill: #3b2a1a; pointer-events: none; }
+.coloring-bear .shine { fill: #fff; pointer-events: none; }
+.swatches { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0.5rem auto; }
+.swatch { width: 56px; height: 56px; padding: 0; border: 3px solid #3b2a1a; border-radius: 50%; cursor: pointer; }
+.swatch[aria-pressed="true"] { outline: 4px solid #3b2a1a; outline-offset: 3px; }
+.tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin: 0.5rem 0; }
+button.button { min-height: 48px; border: 0; font: inherit; font-weight: 800; font-size: 1.15rem; cursor: pointer; }
+.sing { margin: 1.25rem 0 0; }
+
+/* Printing the Coloring page: the bear's outline alone, in black on white, filling an A4 page.
+   Its box is the page's width and nearly its height (297 mm less two 10 mm margins and the title);
+   the SVG keeps its proportions inside it, so the bear is as big as the page allows. */
+@media print {
+  @page coloring { size: A4 portrait; margin: 10mm; }
+  .coloring { page: coloring; }
+  body:has(.coloring) { background: #fff; }
+  body:has(.coloring) > main { max-width: none; margin: 0; padding: 0; }
+  .coloring h1 { color: #000; font-size: 14pt; margin: 0 0 2mm; }
+  body:has(.coloring) > .top, body:has(.coloring) > footer { display: none; }
+  .coloring .swatches, .coloring .tools, .coloring .sing { display: none; }
+  .coloring-bear { width: 100%; height: 260mm; max-height: none; }
+  .coloring-bear .part { fill: #fff !important; stroke: #000; }
+  .coloring-bear .line { stroke: #000; }
+  .coloring-bear .dark { fill: #000; }
+}

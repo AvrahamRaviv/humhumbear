@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Color the bear | Hum Hum Bear</title>
+<link rel="icon" type="image/png" href="images/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+<a class="brand" href="index.html"><img src="images/icon.png" alt="" width="40" height="40">Hum Hum Bear</a>
+<nav>
+<a href="index.html">Home</a>
+<a href="songs.html">Songs</a>
+<a href="coloring.html" aria-current="page">Coloring</a>
+<a href="parents.html">For parents</a>
+</nav>
+</header>
+<main>
+<section class="coloring">
+<h1>Color the bear</h1>
+<svg id="bear" class="coloring-bear" viewBox="0 0 300 340" width="300" height="340" role="img" aria-label="A bear to color">
+<rect class="part" id="background" x="3" y="3" width="294" height="334" rx="24"/>
+<ellipse class="part" id="arm-left" cx="78" cy="196" rx="26" ry="50" transform="rotate(-35 78 196)"/>
+<ellipse class="part" id="arm-right" cx="222" cy="196" rx="26" ry="50" transform="rotate(35 222 196)"/>
+<ellipse class="part" id="leg-left" cx="112" cy="290" rx="34" ry="38"/>
+<ellipse class="part" id="leg-right" cx="188" cy="290" rx="34" ry="38"/>
+<ellipse class="part" id="body" cx="150" cy="226" rx="76" ry="80"/>
+<ellipse class="part" id="tummy" cx="150" cy="238" rx="46" ry="50"/>
+<circle class="part" id="ear-left" cx="76" cy="52" r="42"/>
+<circle class="part" id="ear-right" cx="224" cy="52" r="42"/>
+<circle class="part" id="inner-ear-left" cx="72" cy="48" r="28"/>
+<circle class="part" id="inner-ear-right" cx="228" cy="48" r="28"/>
+<circle class="part" id="head" cx="150" cy="115" r="82"/>
+<ellipse class="part" id="muzzle" cx="150" cy="148" rx="40" ry="30"/>
+<ellipse class="line" cx="112" cy="312" rx="14" ry="8"/>
+<ellipse class="line" cx="188" cy="312" rx="14" ry="8"/>
+<circle class="dark" cx="116" cy="104" r="13"/>
+<circle class="dark" cx="184" cy="104" r="13"/>
+<circle class="shine" cx="120" cy="99" r="4"/>
+<circle class="shine" cx="188" cy="99" r="4"/>
+<ellipse class="dark" cx="150" cy="136" rx="12" ry="8"/>
+<path class="line" d="M136 152 Q150 166 164 152"/>
+</svg>
+<div class="swatches">
+<button type="button" class="swatch" style="background: #e8453c" aria-label="Red"></button>
+<button type="button" class="swatch" style="background: #f39237" aria-label="Orange"></button>
+<button type="button" class="swatch" style="background: #ffd23f" aria-label="Yellow"></button>
+<button type="button" class="swatch" style="background: #5bbf5a" aria-label="Green"></button>
+<button type="button" class="swatch" style="background: #3f8fe0" aria-label="Blue"></button>
+<button type="button" class="swatch" style="background: #9b5de5" aria-label="Purple"></button>
+<button type="button" class="swatch" style="background: #f48fb1" aria-label="Pink"></button>
+<button type="button" class="swatch" style="background: #c98a4b" aria-label="Honey brown"></button>
+</div>
+<p class="tools">
+<button type="button" class="button" id="start-again">Start again</button>
+<button type="button" class="button" id="print">Print</button>
+</p>
+<p class="sing"><a class="button" href="https://www.youtube.com/watch?v=X6tD9QEpbss">Sing along</a></p>
+</section>
+<script>
+(() => {
+  const bear = document.getElementById("bear");
+  const swatches = Array.from(document.querySelectorAll(".swatch"));
+  let color = "";
+  const pick = (picked) => {
+    color = getComputedStyle(picked).backgroundColor;
+    swatches.forEach((swatch) => swatch.setAttribute("aria-pressed", String(swatch === picked)));
+  };
+  swatches.forEach((swatch) => swatch.addEventListener("click", () => pick(swatch)));
+  pick(swatches[0]);
+  bear.addEventListener("click", (event) => {
+    const part = event.target.closest(".part");
+    if (part) part.style.fill = color;
+  });
+  document.getElementById("start-again").addEventListener("click", () => {
+    bear.querySelectorAll(".part").forEach((part) => part.style.removeProperty("fill"));
+  });
+  document.getElementById("print").addEventListener("click", () => window.print());
+})();
+</script>
+
+</main>
+<footer>
+<p>Hum Hum Bear: happy little songs for ages 2 to 6.</p>
+<p><a href="privacy.html">Privacy Policy</a></p>
+</footer>
+</body>
+</html>
