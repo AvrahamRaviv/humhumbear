@@ -53,13 +53,22 @@ h2 { font-size: 1.2rem; margin: 1.5rem 0 0.25rem; }
   padding: 0;
 }
 .choices { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+/* Each door: a small picture beside its name and its one line. */
 .choice {
-  display: block;
-  padding: 1.5rem 1rem;
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: 0.15rem 0.85rem;
+  padding: 0.85rem;
   border-radius: 18px;
-  font-size: 1.5rem;
+  text-align: left;
   text-decoration: none;
 }
+.choice img { grid-row: 1 / 3; display: block; width: 112px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; background: #fff; }
+.choice img[src$="icon.png"] { object-fit: contain; }
+.choice-name { align-self: end; font-size: 1.4rem; }
+.choice-line { align-self: start; font-size: 0.95rem; font-weight: 400; line-height: 1.35; }
 .choice-kids { background: #ffd76a; color: #3b2a1a; font-weight: 800; }
 .choice-parents { background: #fff; color: #1f2328; font-weight: 600; border: 1px solid #d0d7de; }
 /* For Kids: its pages as big buttons. */
@@ -73,7 +82,8 @@ h2 { font-size: 1.2rem; margin: 1.5rem 0 0.25rem; }
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 1.25rem;
 }
-/* A song card, and an article's own video (one big card under its title). */
+/* A song card, and an article's own video (one big card under its title, a play mark in its
+   picture's corner, clear of the picture's own words, so it reads as a video). */
 .card a, .article-video {
   display: block;
   background: #fff;
@@ -85,14 +95,23 @@ h2 { font-size: 1.2rem; margin: 1.5rem 0 0.25rem; }
 }
 .card a { height: 100%; }
 .card img, .article-video img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-.card span, .article-video span { display: block; padding: 0.75rem 1rem 1rem; font-weight: 700; }
+.card span, .article-video .video-title { display: block; padding: 0.75rem 1rem 1rem; font-weight: 700; }
+.video-picture { position: relative; display: block; }
+.play-mark {
+  position: absolute; left: 10px; bottom: 10px; width: 52px; height: 52px;
+  border-radius: 50%; background: rgba(0, 0, 0, 0.65); box-shadow: 0 0 0 3px #fff;
+}
+.play-mark::after {
+  content: ""; position: absolute; left: 20px; top: 15px;
+  border-style: solid; border-width: 11px 0 11px 18px; border-color: transparent transparent transparent #fff;
+}
 .empty { font-size: 1.15rem; }
 .prose { max-width: 40rem; }
 /* Articles for parents: the not-advice line stands apart; a source's address may wrap on a phone. */
 .not-advice { padding: 0.5rem 0.75rem; border-left: 4px solid #b4541a; background: #fff; font-size: 0.95rem; }
 /* An article's own video: the card spans the article's width, its line right under it. */
 .article-video { margin: 0.5rem 0 0; }
-.article-video span { font-size: 1.2rem; }
+.article-video .video-title { font-size: 1.2rem; }
 .video-tie { margin-top: 0.5rem; }
 .article table { border-collapse: collapse; margin: 0.5rem 0; }
 .article th, .article td { padding: 0.3rem 0.75rem; border: 1px solid #d9c3a3; text-align: left; }
@@ -127,8 +146,8 @@ body.parents footer { border-top: 1px solid #d0d7de; }
 .article-card-summary { display: block; padding: 0 0.85rem 0.8rem; color: #57606a; font-size: 0.95rem; }
 body.parents .not-advice { background: #f6f8fa; border-left-color: #8c959f; }
 body.parents .article th, body.parents .article td { border-color: #d0d7de; }
-/* An article's own video, and the For Parents page's videos: a plain card, its article under it. */
-body.parents .article-video, .video-card > a:first-child {
+/* An article's own video, and the For Parents page's videos: a plain card. */
+body.parents .article-video, .video-card a {
   display: block;
   border: 1px solid #d0d7de;
   border-radius: 8px;
@@ -137,9 +156,15 @@ body.parents .article-video, .video-card > a:first-child {
   color: #1f2328;
   text-decoration: none;
 }
-.video-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-.video-card span { display: block; padding: 0.6rem 0.85rem 0.75rem; font-weight: 600; }
-.video-article { display: block; margin-top: 0.4rem; }
+/* The For Parents page's videos: small cards, 2 to a row on a phone, 3 on a computer, each its
+   title alone, no picture (the article cards above show each video's). */
+.video-grid { list-style: none; margin: 0.75rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+@media (min-width: 640px) { .video-grid { grid-template-columns: repeat(3, 1fr); } }
+.video-card a { height: 100%; }
+.video-card span { display: block; padding: 0.65rem 0.75rem; font-size: 0.85rem; font-weight: 600; line-height: 1.3; }
+/* An article's end: "More for parents", two article cards, then the Subscribe button. */
+.more-for-parents { margin-top: 2rem; border-top: 1px solid #d0d7de; }
+.more-subscribe { margin: 1.25rem 0 0; }
 
 /* Coloring: the bear's parts start white; the page's script fills a tapped part with the picked color. */
 .coloring { text-align: center; }
