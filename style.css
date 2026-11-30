@@ -112,9 +112,19 @@ body.parents main { max-width: 48rem; }
 body.parents h1 { font-size: 1.75rem; line-height: 1.25; }
 body.parents h2 { font-size: 1.15rem; margin-top: 2rem; }
 body.parents footer { border-top: 1px solid #d0d7de; }
-body.parents .articles { list-style: none; padding: 0; margin: 0.5rem 0 0; border-top: 1px solid #d0d7de; }
-body.parents .articles li { border-bottom: 1px solid #d0d7de; }
-body.parents .articles a { display: block; padding: 0.75rem 0; font-weight: 600; text-decoration: none; }
+/* For Parents: a short hero, its one line and the red Subscribe button. */
+.parents-hero { padding: 0.5rem 0 0.25rem; }
+.parents-hero .lead { margin: 0.25rem 0 1rem; color: #3d444d; }
+.button.subscribe { background: #cc0000; color: #fff; font-size: 1rem; padding: 0.7rem 1.4rem; }
+.button.subscribe:hover, .button.subscribe:focus { background: #a30000; }
+/* The articles as cards: 2 columns on a computer, 1 on a phone. */
+.article-cards { list-style: none; margin: 0.75rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 1rem; }
+@media (min-width: 640px) { .article-cards { grid-template-columns: repeat(2, 1fr); } }
+.article-card a { display: block; height: 100%; border: 1px solid #d0d7de; border-radius: 8px; overflow: hidden; color: #1f2328; text-decoration: none; }
+.article-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #f6f8fa; }
+.article-card img[src$="icon.png"] { object-fit: contain; }
+.article-card-title { display: block; padding: 0.6rem 0.85rem 0.2rem; font-weight: 700; }
+.article-card-summary { display: block; padding: 0 0.85rem 0.8rem; color: #57606a; font-size: 0.95rem; }
 body.parents .not-advice { background: #f6f8fa; border-left-color: #8c959f; }
 body.parents .article th, body.parents .article td { border-color: #d0d7de; }
 /* An article's own video, and the For Parents page's videos: a plain card, its article under it. */
