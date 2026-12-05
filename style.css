@@ -152,8 +152,8 @@ body.parents footer { border-top: 1px solid #d0d7de; }
 .article-card-summary { display: block; padding: 0 0.85rem 0.8rem; color: #57606a; font-size: 0.95rem; }
 body.parents .not-advice { background: #f6f8fa; border-left-color: #8c959f; }
 body.parents .article th, body.parents .article td { border-color: #d0d7de; }
-/* An article's own video, and the Videos page's: a plain card. */
-body.parents .article-video, .video-card a {
+/* An article's own video, its song cards, and the Videos page's: a plain card. */
+body.parents .article-video, body.parents .card a, .video-card a {
   display: block;
   border: 1px solid #d0d7de;
   border-radius: 8px;
