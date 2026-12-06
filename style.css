@@ -189,10 +189,10 @@ button.button { min-height: 48px; border: 0; font: inherit; font-weight: 800; fo
 
 /* Bear puzzle: the bear's picture cut into square tiles, each an <img> of the whole bear moved
    and sized inside its tile; tap a tile, then another, and they swap. Solved, the gaps close. */
-.puzzle { text-align: center; }
-.puzzle h1 { font-size: 1.6rem; margin: 0 0 0.25rem; }
-.puzzle .tools { flex-wrap: nowrap; margin: 0.25rem 0 0.5rem; gap: 0.4rem; }
-.puzzle .tools .button { padding: 0.5rem 0.85rem; font-size: 1rem; }
+.puzzle, .memory { text-align: center; }
+.puzzle h1, .memory h1 { font-size: 1.6rem; margin: 0 0 0.25rem; }
+.puzzle .tools, .memory .tools { flex-wrap: nowrap; margin: 0.25rem 0 0.5rem; gap: 0.4rem; }
+.puzzle .tools .button, .memory .tools .button { padding: 0.5rem 0.85rem; font-size: 1rem; }
 .size[aria-pressed="true"] { outline: 4px solid #3b2a1a; outline-offset: 2px; }
 .puzzle-frame { position: relative; width: min(100%, 44vh, 440px); margin: 0 auto; }
 .board { display: grid; gap: 4px; aspect-ratio: 1; background: #3b2a1a; border: 4px solid #3b2a1a; border-radius: 16px; overflow: hidden; touch-action: manipulation; }
@@ -211,6 +211,24 @@ button.button { min-height: 48px; border: 0; font: inherit; font-weight: 800; fo
 }
 .well-done[hidden] { display: none; }
 @keyframes pop { from { transform: scale(0.3); } 70% { transform: scale(1.15); } to { transform: scale(1); } }
+
+/* Bear memory: cards face down in a grid, each back warm yellow with dots drawn in CSS; a tapped
+   card turns over, a pair found stays up and bounces, and every card bounces once all are found.
+   A board is its columns of about 100 px cards, never wider than the page. */
+.memory-frame { position: relative; margin: 0 auto; }
+.memory-board { display: grid; gap: 8px; margin: 0 auto; touch-action: manipulation; }
+.memory-board[hidden] { display: none; }
+.memory-2x4 { grid-template-columns: repeat(2, 1fr); width: min(100%, 216px); }
+.memory-3x4 { grid-template-columns: repeat(3, 1fr); width: min(100%, 320px); }
+.memory-card { min-width: 48px; min-height: 48px; aspect-ratio: 1; padding: 0; border: 3px solid #3b2a1a; border-radius: 14px; overflow: hidden; cursor: pointer; background: #ffd23f radial-gradient(circle, #fff3b0 22%, transparent 25%) 0 0 / 18px 18px; }
+.memory-card img { display: block; width: 100%; height: 100%; visibility: hidden; pointer-events: none; }
+.memory-card.up { background: #fff; }
+.memory-card.up img { visibility: visible; animation: flip 0.25s ease-out; }
+.memory-card.matched { border-color: #5bbf5a; animation: bounce 0.6s ease-out 0.25s; }
+.memory-board.won .memory-card { animation: cheer 0.8s ease-out 0.25s; }
+@keyframes flip { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes bounce { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-14px); } 80% { transform: translateY(-5px); } }
+@keyframes cheer { 0%, 60%, 100% { transform: translateY(0) scale(1); } 30% { transform: translateY(-18px) scale(1.08); } 80% { transform: translateY(-6px) scale(1.02); } }
 
 /* Printing the Coloring page: the bear's outline alone, in black on white, filling an A4 page.
    Its box is the page's width and nearly its height (297 mm less two 10 mm margins and the title);

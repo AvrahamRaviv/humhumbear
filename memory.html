@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bear memory | Hum Hum Bear</title>
+<meta name="description" content="Bear memory: turn the cards over two at a time and find each pair, the bear, the bunny and a berry, on a board of 8 or 12 cards.">
+<link rel="canonical" href="https://avrahamraviv.github.io/humhumbear/memory.html">
+<link rel="icon" type="image/png" href="images/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="kids">
+<header class="top">
+<a class="brand" href="index.html"><img src="images/icon.png" alt="" width="40" height="40">Hum Hum Bear</a>
+<nav class="sections">
+<a href="index.html">Home</a>
+<a href="kids.html" aria-current="true">For Kids</a>
+<a href="parents.html">For Parents</a>
+</nav>
+<nav class="kids-nav" aria-label="For Kids">
+<a href="songs.html">Songs</a>
+<a href="songs.html#stories">Stories</a>
+<a href="songs.html#shorts">Shorts</a>
+<a href="coloring.html">Coloring</a>
+<a href="puzzle.html">Puzzle</a>
+<a href="memory.html" aria-current="page">Memory</a>
+</nav>
+</header>
+<main>
+<section class="memory">
+<h1>Bear memory</h1>
+<p class="tools">
+<button type="button" class="button size" data-pairs="4" aria-pressed="true">2 &times; 4</button>
+<button type="button" class="button size" data-pairs="6" aria-pressed="false">3 &times; 4</button>
+<button type="button" class="button" id="shuffle">Shuffle again</button>
+</p>
+<div class="memory-frame">
+<div class="memory-board memory-2x4" data-pairs="4">
+<button type="button" class="memory-card" data-face="bear-front" aria-pressed="false" aria-label="Card 1"><img src="images/memory/bear-front.png" alt="" width="240" height="240"></button>
+<button type="button" class="memory-card" data-face="bear-front" aria-pressed="false" aria-label="Card 2"><img src="images/memory/bear-front.png" alt="" width="240" height="240"></button>
+<button type="button" class="memory-card" data-face="bunny-front" aria-pressed="false" aria-label="Card 3"><img src="images/memory/bunny-front.png" alt="" width="240" height="240"></button>
+<button type="button" class="memory-card" data-face="bunny-front" aria-pressed="false" aria-label="Card 4"><img src="images/memory/bunny-front.png" alt="" width="240" height="240"></button>
+<button type="button" class="memory-card" data-face="raspberry" aria-pressed="false" aria-label="Card 5"><img src="images/memory/raspberry.png" alt="" width="240" height="240"></button>
+<button type="button" class="memory-card" data-face="raspberry" aria-pressed="false" aria-label="Card 6"><img src="images/memory/raspberry.png" alt="" width="240" height="240"></button>
+<button type="button" class="memory-card" data-face="bear-side" aria-pressed="false" aria-label="Card 7"><img src="images/memory/bear-side.png" alt="" width="240" height="240"></button>
+<button type="button" class="memory-card" data-face="bear-side" aria-pressed="false" aria-label="Card 8"><img src="images/memory/bear-side.png" alt="" width="240" height="240"></button>
+</div>
+<div class="memory-board memory-3x4" data-pairs="6" hidden>
+<button type="button" class="memory-card" data-face="bear-front" aria-pressed="false" aria-label="Card 1"><img src="images/memory/bear-front.png" alt="" width="240" height="240"></button>
+<button type="button" class="memory-card" data-face="bear-front" aria-pressed="false" aria-label="Card 2"><img src="images/memory/bear-front.png" alt="" width="240" height="240"></button>
+<button type="button" class="memory-card" data-face="bunny-front" aria-pressed="false" aria-label="Card 3"><img src="images/memory/bunny-front.png" alt="" width="240" height="240"></button>
+<button type="button" class="memory-card" data-face="bunny-front" aria-pressed="false" aria-label="Card 4"><img src="images/memory/bunny-front.png" alt="" width="240" height="240"></button>
+<button type="button" class="memory-card" data-face="raspberry" aria-pressed="false" aria-label="Card 5"><img src="images/memory/raspberry.png" alt="" width="240" height="240"></button>
+<button type="button" class="memory-card" data-face="raspberry" aria-pressed="false" aria-label="Card 6"><img src="images/memory/raspberry.png" alt="" width="240" height="240"></button>
+<button type="button" class="memory-card" data-face="bear-side" aria-pressed="false" aria-label="Card 7"><img src="images/memory/bear-side.png" alt="" width="240" height="240"></button>
+<button type="button" class="memory-card" data-face="bear-side" aria-pressed="false" aria-label="Card 8"><img src="images/memory/bear-side.png" alt="" width="240" height="240"></button>
+<button type="button" class="memory-card" data-face="bear-waving" aria-pressed="false" aria-label="Card 9"><img src="images/memory/bear-waving.png" alt="" width="240" height="240"></button>
+<button type="button" class="memory-card" data-face="bear-waving" aria-pressed="false" aria-label="Card 10"><img src="images/memory/bear-waving.png" alt="" width="240" height="240"></button>
+<button type="button" class="memory-card" data-face="bunny-waving" aria-pressed="false" aria-label="Card 11"><img src="images/memory/bunny-waving.png" alt="" width="240" height="240"></button>
+<button type="button" class="memory-card" data-face="bunny-waving" aria-pressed="false" aria-label="Card 12"><img src="images/memory/bunny-waving.png" alt="" width="240" height="240"></button>
+</div>
+<p class="well-done" id="well-done" hidden>Well done!</p>
+</div>
+<p class="sing"><a class="button" href="https://www.youtube.com/watch?v=7H2RmEl_T58">Sing along</a></p>
+</section>
+<script>
+(() => {
+  const boards = Array.from(document.querySelectorAll(".memory-board"));
+  const sizes = Array.from(document.querySelectorAll(".size"));
+  const wellDone = document.getElementById("well-done");
+  const turnBackMs = 1000;
+  let board = boards[0];
+  let up = [];
+  let turnBack = null;
+  const newOrder = (faces) => {
+    const order = Array.from({ length: faces.length }, (_, place) => place);
+    for (let i = faces.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    if (order.every((from, place) => faces[from] === faces[place])) {
+      const other = order.findIndex((from) => faces[from] !== faces[order[0]]);
+      [order[0], order[other]] = [order[other], order[0]];
+    }
+    return order;
+  };
+  const cards = () => Array.from(board.children);
+  const turnDown = (card) => {
+    card.classList.remove("up", "matched");
+    card.setAttribute("aria-pressed", "false");
+  };
+  const deal = () => {
+    clearTimeout(turnBack);
+    turnBack = null;
+    up = [];
+    const dealt = cards();
+    dealt.forEach(turnDown);
+    newOrder(dealt.map((card) => card.dataset.face)).forEach((from) => board.append(dealt[from]));
+    board.classList.remove("won");
+    wellDone.hidden = true;
+  };
+  const show = (pairs) => {
+    boards.forEach((one) => { one.hidden = one.dataset.pairs !== pairs; });
+    sizes.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.pairs === pairs)));
+    board = boards.find((one) => one.dataset.pairs === pairs);
+    deal();
+  };
+  const tap = (card) => {
+    if (turnBack || card.classList.contains("up") || board.classList.contains("won")) return;
+    card.classList.add("up");
+    card.setAttribute("aria-pressed", "true");
+    up.push(card);
+    if (up.length < 2) return;
+    const pair = up;
+    up = [];
+    if (pair[0].dataset.face !== pair[1].dataset.face) {
+      turnBack = setTimeout(() => {
+        pair.forEach(turnDown);
+        turnBack = null;
+      }, turnBackMs);
+      return;
+    }
+    pair.forEach((one) => one.classList.add("matched"));
+    if (cards().every((one) => one.classList.contains("matched"))) {
+      board.classList.add("won");
+      wellDone.hidden = false;
+    }
+  };
+  boards.forEach((one) => one.addEventListener("click", (event) => {
+    const card = event.target.closest(".memory-card");
+    if (card) tap(card);
+  }));
+  sizes.forEach((button) => button.addEventListener("click", () => show(button.dataset.pairs)));
+  document.getElementById("shuffle").addEventListener("click", deal);
+  show("4");
+})();
+</script>
+
+</main>
+<footer>
+<p>Hum Hum Bear: happy little songs for little ones.</p>
+<p><a class="subscribe-link" href="https://www.youtube.com/channel/UCVTeytTym6PdCafC6kLGx2Q?sub_confirmation=1">Subscribe on YouTube</a></p>
+<p class="support"><a class="support-link" href="https://ko-fi.com/S4P72BOK4H">Support Hum Hum Bear</a> <span class="support-line">Support helps us keep making free songs and stories for children.</span></p>
+<p><a href="privacy.html">Privacy Policy</a></p>
+</footer>
+<script data-goatcounter="https://humhumbear.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
