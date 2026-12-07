@@ -189,10 +189,10 @@ button.button { min-height: 48px; border: 0; font: inherit; font-weight: 800; fo
 
 /* Bear puzzle: the bear's picture cut into square tiles, each an <img> of the whole bear moved
    and sized inside its tile; tap a tile, then another, and they swap. Solved, the gaps close. */
-.puzzle, .memory { text-align: center; }
-.puzzle h1, .memory h1 { font-size: 1.6rem; margin: 0 0 0.25rem; }
+.puzzle, .memory, .brushing { text-align: center; }
+.puzzle h1, .memory h1, .brushing h1 { font-size: 1.6rem; margin: 0 0 0.25rem; }
 .puzzle .tools, .memory .tools { flex-wrap: nowrap; margin: 0.25rem 0 0.5rem; gap: 0.4rem; }
-.puzzle .tools .button, .memory .tools .button { padding: 0.5rem 0.85rem; font-size: 1rem; }
+.puzzle .tools .button, .memory .tools .button, .brushing .tools .button { padding: 0.5rem 0.85rem; font-size: 1rem; }
 .size[aria-pressed="true"] { outline: 4px solid #3b2a1a; outline-offset: 2px; }
 .puzzle-frame { position: relative; width: min(100%, 44vh, 440px); margin: 0 auto; }
 .board { display: grid; gap: 4px; aspect-ratio: 1; background: #3b2a1a; border: 4px solid #3b2a1a; border-radius: 16px; overflow: hidden; touch-action: manipulation; }
@@ -214,11 +214,13 @@ button.button { min-height: 48px; border: 0; font: inherit; font-weight: 800; fo
 
 /* Bear memory: cards face down in a grid, each back warm yellow with dots drawn in CSS; a tapped
    card turns over, a pair found stays up and bounces, and every card bounces once all are found.
-   A board is its columns of about 100 px cards, never wider than the page. */
+   A board is its columns of about 100 px cards, never wider than the page. The 2 x 4 board's cards
+   shrink on a low screen, to 76 px at the least, so on a 360 x 740 phone its 4 rows show with no
+   scroll: the board starts 335 px down there, and 50vh - 176px leaves 9 px under it. */
 .memory-frame { position: relative; margin: 0 auto; }
 .memory-board { display: grid; gap: 8px; margin: 0 auto; touch-action: manipulation; }
 .memory-board[hidden] { display: none; }
-.memory-2x4 { grid-template-columns: repeat(2, 1fr); width: min(100%, 216px); }
+.memory-2x4 { grid-template-columns: repeat(2, 1fr); width: min(100%, 216px, max(160px, 50vh - 176px)); }
 .memory-3x4 { grid-template-columns: repeat(3, 1fr); width: min(100%, 320px); }
 .memory-card { min-width: 48px; min-height: 48px; aspect-ratio: 1; padding: 0; border: 3px solid #3b2a1a; border-radius: 14px; overflow: hidden; cursor: pointer; background: #ffd23f radial-gradient(circle, #fff3b0 22%, transparent 25%) 0 0 / 18px 18px; }
 .memory-card img { display: block; width: 100%; height: 100%; visibility: hidden; pointer-events: none; }
@@ -229,6 +231,32 @@ button.button { min-height: 48px; border: 0; font: inherit; font-weight: 800; fo
 @keyframes flip { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes bounce { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-14px); } 80% { transform: translateY(-5px); } }
 @keyframes cheer { 0%, 60%, 100% { transform: translateY(0) scale(1); } 30% { transform: translateY(-18px) scale(1.08); } 80% { transform: translateY(-6px) scale(1.02); } }
+
+/* Brush the teeth: the bear's face, the Coloring page's own shapes, across a phone's whole width;
+   the page's script puts the spots on the teeth and moves the brush, which rests beside the chin. */
+.brushing-frame { position: relative; margin: 0 -1.25rem; }
+.brushing-bear { display: block; width: min(100%, 520px, max(320px, 56vh)); height: auto; margin: 0 auto; cursor: pointer; touch-action: manipulation; }
+.brushing-bear .fur { fill: #c98a4b; stroke: #3b2a1a; stroke-width: 4; }
+.brushing-bear .light { fill: #f6dfbd; }
+.brushing-bear .dark { fill: #3b2a1a; }
+.brushing-bear .shine { fill: #fff; }
+.smile { transform-origin: 150px 160px; transition: transform 0.5s ease-out; }
+.mouth { fill: #a8433f; stroke: #3b2a1a; stroke-width: 4; stroke-linejoin: round; }
+.tongue { fill: #f2938c; }
+.tooth { fill: #fff; stroke: #d9cbb8; stroke-width: 1; }
+.spot { fill: #a06a35; }
+.spot.clean { opacity: 0; transition: opacity 0.6s ease-in; }
+.brush { transform: translate(244px, 168px); transition: transform 0.35s ease-in-out; }
+.brush-tilt { transform: rotate(-8deg); }
+.brush-handle { fill: #3f8fe0; stroke: #3b2a1a; stroke-width: 2; }
+.bristles { fill: #e4f3ff; stroke: #3b2a1a; stroke-width: 2; }
+.brush.scrubbing .brush-tilt { animation: scrub 0.175s ease-in-out infinite alternate; }
+.sparkle { fill: #ffd23f; stroke: #fff; stroke-width: 1; transform: scale(0); }
+.brushing-bear.won .smile { transform: scaleX(1.1); }
+.brushing-bear.won .sparkle { animation: sparkle 0.9s ease-in-out infinite alternate; }
+.brushing .well-done { top: 10%; bottom: auto; }
+@keyframes scrub { from { transform: translateY(-6px) rotate(-8deg); } to { transform: translateY(6px) rotate(-8deg); } }
+@keyframes sparkle { from { transform: scale(0.3); } to { transform: scale(1.1); } }
 
 /* Printing the Coloring page: the bear's outline alone, in black on white, filling an A4 page.
    Its box is the page's width and nearly its height (297 mm less two 10 mm margins and the title);
